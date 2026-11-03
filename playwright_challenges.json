@@ -366,7 +366,7 @@
     "module": "Fixtures",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 42,
@@ -375,7 +375,7 @@
     "module": "Fixtures",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 43,
@@ -393,7 +393,7 @@
     "module": "Projects & configuration",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 45,
@@ -411,7 +411,7 @@
     "module": "Projects & configuration",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 47,
@@ -420,7 +420,7 @@
     "module": "Projects & configuration",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 48,
@@ -438,7 +438,7 @@
     "module": "Projects & configuration",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 50,
@@ -510,7 +510,7 @@
     "module": "Authentication & storage state",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 58,
@@ -528,7 +528,7 @@
     "module": "Authentication & storage state",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 60,
@@ -537,7 +537,7 @@
     "module": "Authentication & storage state",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 61,
