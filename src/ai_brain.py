@@ -51,7 +51,8 @@ RULES:
 1. You have ZERO external knowledge of this challenge beyond what is written below.
 2. Read the instructions, objective, and acceptance criteria carefully.
 3. Write clean, complete, executable Playwright test code (in TypeScript/JavaScript).
-4. Output ONLY the code block.
+4. CRITICAL: You do NOT run bash/terminal/CLI commands (e.g. never output 'npx playwright test ...'). You only edit the online code editor in the browser. Output the complete Playwright test specification: import {{ test, expect }} from '@playwright/test'; test('...', async ({{ page }}) => {{ ... }});
+5. Output ONLY the code block without markdown chatter.
 
 Challenge Title: {title}
 Detected Target URL: {test_url}
@@ -98,7 +99,7 @@ Console / Runner Logs:
 
 As a human user who only has the instructions and this error message on screen:
 1. Explain what you think went wrong and how you plan to fix it.
-2. Provide the complete revised Playwright test code.
+2. Provide the complete revised Playwright test code to paste into the editor (do NOT output CLI commands, only runnable test code).
 """
         response = await self.client.aio.models.generate_content(
             model=self.model,
