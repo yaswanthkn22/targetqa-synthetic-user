@@ -312,7 +312,7 @@
     "module": "Actions & inputs",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 36,
@@ -339,7 +339,7 @@
     "module": "Fixtures",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 39,
@@ -348,7 +348,7 @@
     "module": "Fixtures",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 40,
@@ -357,7 +357,7 @@
     "module": "Fixtures",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 41,
