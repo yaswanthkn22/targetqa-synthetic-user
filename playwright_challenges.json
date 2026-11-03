@@ -96,7 +96,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 12,
@@ -105,7 +105,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 13,
@@ -114,7 +114,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 14,
@@ -123,7 +123,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 15,
@@ -132,7 +132,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 16,
@@ -141,7 +141,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 17,
@@ -150,7 +150,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 18,
@@ -159,7 +159,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 19,
@@ -168,7 +168,7 @@
     "module": "Assertions",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 20,

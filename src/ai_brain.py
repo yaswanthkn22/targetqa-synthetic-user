@@ -164,12 +164,12 @@ Analyze honestly:
         await gemini_rate_limiter.acquire()
 
         prompt = f"""
-You are an expert QA curriculum reviewer, pedagogy specialist, and automation engineer auditing this challenge from the perspective of a real candidate.
+You are a Principal QA Architect and Lead Curriculum Reviewer auditing this automated challenge strictly from the perspective of a real candidate attempting it for the first time.
 
 Challenge Title: {title}
-Status: {'PASSED' if passed else 'FAILED'} (Completed in {attempts_count} attempt(s))
+Final Status: {'PASSED' if passed else 'FAILED'} (Completed in {attempts_count} attempt(s))
 
-Instructions shown to candidate on screen:
+Instructions & Requirements visible to candidate on screen:
 {instructions}
 
 Candidate Attempt History & Outcome:
@@ -182,31 +182,33 @@ Failed Checks (if any):
 Passed Checks:
 {history[-1].get('passed_checks', []) if history else []}
 
-Runner Logs:
+Runner Logs & Diagnostics:
 {history[-1].get('logs', '') if history else ''}
 
-Conduct a meticulous, highly specific audit across the following dimensions:
+Conduct a rigorous, highly specific, and deeply critical audit across the following dimensions:
 
 1. QUESTION DEPTH & REAL-WORLD REALISM (1-5):
-   - Is this a trivial toy exercise (1-2) or a realistic, production-relevant E2E QA scenario (3-5)?
-   - Does it teach proper automation principles (resilience, web-first assertions, auto-waiting) or promote fragile patterns?
+   - Is this a trivial "hello world" toy exercise (1-2) or a realistic, production-relevant E2E QA scenario (3-5)?
+   - Does it teach proper automation principles (resilience, web-first assertions, auto-waiting, accessibility locators) or does it encourage fragile anti-patterns (e.g., hardcoded sleeps, arbitrary CSS classes, over-reliance on CSS IDs)?
 
 2. TASK INSTRUCTIONS VS ACCEPTANCE CRITERIA ALIGNMENT:
-   - Carefully cross-check the numbered task steps against the acceptance criteria checks.
-   - Are there hidden expectations (e.g. the acceptance criteria expects a click or navigation that wasn't mentioned in the task steps)?
-   - Are locator hints (e.g. role, label, text, id) accurate and unambiguous?
+   - Perform an exact line-by-line cross-check between the numbered "Your task" steps and the "Acceptance criteria".
+   - Are there hidden expectations (e.g., the acceptance criteria or hidden validator expecting a secondary assertion, specific URL transition, or click that was omitted from the task steps)?
+   - Identify any contradictory instructions (e.g., task says use getByPlaceholder, but criteria specifies #search-input).
 
 3. INSTRUCTION SUFFICIENCY & ZERO-SHOT CLARITY:
-   - Could a candidate write working automation code strictly by reading the description tab without inspecting the HTML source or guessing?
-   - What specific information, element selectors, routing details (e.g. hash vs path), or text strings were missing?
+   - Could a candidate write working, passing automation code strictly by reading the description tab without inspecting the HTML source in DevTools or guessing?
+   - What exact information was missing? (e.g., exact text casing, whitespace, whether regex or exact matching is expected, child vs parent selector scope).
 
 4. ACTIONABLE IMPROVEMENTS FOR CURRICULUM AUTHORS:
-   - Provide concrete, exact additions: provide exact selector strings, code snippets, or notes that should be added to the description to make the challenge bulletproof.
+   - Provide concrete, copy-pasteable Markdown snippets that the platform authors should add directly into the challenge description.
+   - Quote the exact ambiguous phrases in the problem and provide the improved wording.
 
 5. ERROR FEEDBACK & DIAGNOSTIC QUALITY:
-   - How helpful were the error messages and failed check descriptions when the test failed? Did they guide the user to the fix or cause confusion?
+   - Evaluate the feedback given by the runner upon failure. Did it point to the exact failed line or condition, or was it an opaque "Checks did not pass" / "Wrong Answer"?
+   - How would a junior engineer react to this feedback?
 
-Be candid, precise, and constructive.
+Be candid, unvarnished, specific, and pedagogical.
 """
         response = await self.client.aio.models.generate_content(
             model=self.model,
