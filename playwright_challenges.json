@@ -555,7 +555,7 @@
     "module": "Debugging & traces",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 63,
@@ -564,7 +564,7 @@
     "module": "Debugging & traces",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 64,
@@ -600,7 +600,7 @@
     "module": "Debugging & traces",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 68,
@@ -636,7 +636,7 @@
     "module": "Visual & accessibility",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 72,
@@ -645,7 +645,7 @@
     "module": "Visual & accessibility",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 73,
@@ -654,7 +654,7 @@
     "module": "Visual & accessibility",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 74,
@@ -717,7 +717,7 @@
     "module": "Components, parallel & CI",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 81,
@@ -726,7 +726,7 @@
     "module": "Components, parallel & CI",
     "difficulty": "Hard",
     "points": 120,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 82,
