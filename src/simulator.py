@@ -29,10 +29,10 @@ class ChallengeSimulator:
             
             # Step 1: Read challenge from screen
             screen_data = await BrowserActions.read_challenge_screen(page, slug)
-            title = screen_data["title"]
-            instructions = screen_data["instructions"]
-            starter_code = screen_data["starter_code"]
-            test_url = screen_data["test_url"]
+            title = screen_data.get("title", slug)
+            instructions = screen_data.get("instructions", "")
+            starter_code = screen_data.get("starter_code", "")
+            test_url = screen_data.get("test_url", "")
 
             await page.screenshot(path=str(challenge_dir / "00_initial_workspace.png"))
             console.print(f"[cyan][Worker][/cyan] '{title}' loaded. Visible instructions extracted.")
@@ -77,11 +77,12 @@ class ChallengeSimulator:
                 attempts_history.append(attempt_record)
 
                 if result["passed"]:
-                    console.print(f"[bold green]✓ PASSED on Attempt {attempt}![/bold green]")
+                    console.print(f"[bold green][PASS] PASSED on Attempt {attempt}![/bold green]")
                     is_solved = True
                     break
                 else:
-                    console.print(f"[red]✗ Attempt {attempt} FAILED.[/red] Failed checks: {result['failed_checks']}")
+                    sanitized_failed = [c.encode('ascii', 'replace').decode('ascii') for c in result.get('failed_checks', [])]
+                    console.print(f"[red][FAIL] Attempt {attempt} FAILED.[/red] Failed checks: {sanitized_failed}")
 
             # Step 3: Diagnosis if still failing after max attempts
             diagnosis = None
@@ -112,7 +113,7 @@ class ChallengeSimulator:
             )
             (challenge_dir / "report.md").write_text(md_content, encoding="utf-8")
 
-            console.print(f"[bold green]✓ Completed audit for {slug}. Report saved to: {challenge_dir / 'report.md'}[/bold green]")
+            console.print(f"[bold green][COMPLETE] Audit finished for {slug}. Report saved to: {challenge_dir / 'report.md'}[/bold green]")
             return {
                 "slug": slug,
                 "title": title,

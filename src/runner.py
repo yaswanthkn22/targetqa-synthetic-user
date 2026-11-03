@@ -1,5 +1,15 @@
 """Orchestrator and CLI Runner: Executes synthetic user audits concurrently."""
 from __future__ import annotations
+import sys
+
+# Ensure UTF-8 output on Windows consoles
+if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 import argparse
 import asyncio
 import json

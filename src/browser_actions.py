@@ -25,17 +25,15 @@ class BrowserActions:
 
         # Perform login
         context = await browser.new_context(viewport={"width": 1440, "height": 900})
-        page = await context.newPage()
+        page = await context.new_page()
         try:
             console.print(f"[blue][Auth][/blue] Logging into {settings.targetqa_base_url}/login as {settings.targetqa_email}...")
             await page.goto(f"{settings.targetqa_base_url}/login", wait_until="networkidle")
             await page.fill("#email", settings.targetqa_email)
             await page.fill("#password", settings.targetqa_password)
             
-            await asyncio.gather(
-                page.wait_for_url(lambda u: "/login" not in u.pathname, timeout=15000),
-                page.click("button[type='submit']")
-            )
+            await page.click("button[type='submit']")
+            await page.wait_for_url(lambda u: "/login" not in str(u), timeout=15000)
             await page.wait_for_timeout(1000)
             await context.storage_state(path=str(settings.auth_state_path))
             console.print("[green][Auth] Login successful. Saved auth.json.[/green]")
@@ -73,7 +71,12 @@ class BrowserActions:
                 if (ta) starterCode = ta.value;
             }
 
-            return { title, instructions, testUrl, starterCode };
+            return {
+                title,
+                instructions,
+                test_url: testUrl,
+                starter_code: starterCode
+            };
         }""")
         return data
 
@@ -105,68 +108,86 @@ class BrowserActions:
 
     @staticmethod
     async def submit_and_wait_for_results(page: Page, screenshot_dir: Path, attempt: int) -> dict:
-        """Clicks Submit, monitors the live stream and test results tab."""
+        """Clicks Submit, monitors the live stream until completion, and extracts results."""
         submit_btn = page.locator("button:has-text('Submit'), button:has-text('Run')").first
         await submit_btn.click()
+        console.print(f"[cyan][Runner][/cyan] Clicked Submit. Waiting for execution runner...")
 
-        verdict = "TIMEOUT"
-        passed = False
-        failed_checks = []
-        passed_checks = []
-        logs = ""
+        # 1. Wait up to 5s for the execution to transition to 'running' (Stop button appears)
+        try:
+            await page.wait_for_selector("button:has-text('Stop')", timeout=5000)
+            console.print("[cyan][Runner][/cyan] Runner is active. Streaming live execution...")
+        except Exception:
+            # If fast run or local mock, it might complete immediately
+            pass
 
-        # Poll for completion for up to 60 seconds
-        for sec in range(60):
+        # 2. Monitor execution and take screenshots while Stop button is present
+        start_time = asyncio.get_event_loop().time()
+        for sec in range(1, 60):
             await asyncio.sleep(1.0)
-
+            
             # Capture stream screenshot periodically
-            if sec in (2, 5, 10, 20):
+            if sec in (2, 5, 10, 15, 25):
                 await page.screenshot(path=str(screenshot_dir / f"attempt{attempt}_stream_t{sec}s.png"))
 
-            state = await page.evaluate("""() => {
-                const dialog = document.querySelector("[role='dialog'], [class*='Dialog']");
-                const dialogText = dialog ? dialog.innerText : "";
-
-                const allTexts = Array.from(document.querySelectorAll("*")).map(e => e.innerText?.trim() || "");
-                const hasPassed = allTexts.includes("Passed") || allTexts.includes("Accepted") || allTexts.includes("Solved") || dialogText.includes("Passed") || dialogText.includes("Congratulations");
-                const hasFailed = allTexts.includes("Wrong Answer") || allTexts.includes("Runtime Error") || allTexts.includes("Failed");
-
-                // Collect check chips
-                const checkRows = Array.from(document.querySelectorAll("[class*='check'], tr, [role='row']"));
-                const failed = [];
-                const passed = [];
-                for (const row of checkRows) {
-                    const text = row.innerText || "";
-                    if (text.includes("✓") || text.includes("Passed")) passed.push(text);
-                    if (text.includes("✗") || text.includes("Failed") || text.includes("Wrong")) failed.push(text);
-                }
-
-                const consoleEl = document.querySelector("[class*='console'], [class*='terminal'], pre");
-                const logs = consoleEl ? (consoleEl.innerText || "") : "";
-
-                return { hasPassed, hasFailed, passed, failed, logs, dialogText };
-            }""")
-
-            if state["hasPassed"]:
-                verdict = "PASSED"
-                passed = True
-                failed_checks = state["failed"]
-                passed_checks = state["passed"]
-                logs = state["logs"]
-                break
-            elif state["hasFailed"]:
-                verdict = "FAILED"
-                passed = False
-                failed_checks = state["failed"] or ["Assertion or execution failure on screen"]
-                passed_checks = state["passed"]
-                logs = state["logs"]
+            # Check if Stop button has disappeared (execution finished)
+            is_running = await page.locator("button:has-text('Stop')").count() > 0
+            if not is_running:
+                console.print(f"[cyan][Runner][/cyan] Execution completed in {sec}s.")
                 break
 
+        # Give 1.5s for result tabs/dialogs to fully paint
+        await page.wait_for_timeout(1500)
         await page.screenshot(path=str(screenshot_dir / f"attempt{attempt}_result.png"))
+
+        # 3. Read final verdict & checks from Test Results tab and Dialogs
+        eval_data = await page.evaluate("""() => {
+            const dialog = document.querySelector("[role='dialog'], [class*='Dialog']");
+            const dialogText = dialog ? (dialog.innerText || "") : "";
+
+            // Check if Challenge Passed dialog or Accepted/Passed banner is shown
+            const isDialogPassed = dialogText.includes("Passed") || dialogText.includes("Congratulations") || dialogText.includes("Solved");
+            
+            // Extract check items
+            const checkElements = Array.from(document.querySelectorAll("[class*='check'], [role='row'], li, tr"));
+            const passedChecks = [];
+            const failedChecks = [];
+
+            for (const el of checkElements) {
+                const txt = (el.innerText || "").trim();
+                if (!txt || txt.length > 200) continue;
+                if (txt.includes("✓") || txt.toLowerCase().includes("passed")) {
+                    passedChecks.push(txt.replace(/[\\r\\n]+/g, " "));
+                } else if (txt.includes("✗") || txt.toLowerCase().includes("failed") || txt.toLowerCase().includes("wrong")) {
+                    failedChecks.push(txt.replace(/[\\r\\n]+/g, " "));
+                }
+            }
+
+            // Check test result container
+            const testResultContainer = document.querySelector("[aria-label*='Test result'], [class*='test-result'], section") || document.body;
+            const resultText = testResultContainer.innerText || "";
+            
+            const isPassed = isDialogPassed || 
+                (passedChecks.length > 0 && failedChecks.length === 0) ||
+                resultText.toLowerCase().includes("all checks passed") || 
+                resultText.toLowerCase().includes("accepted") ||
+                resultText.toLowerCase().includes("solved");
+
+            const consoleEl = document.querySelector("[class*='console'], [class*='terminal'], pre");
+            const logs = consoleEl ? (consoleEl.innerText || "") : "";
+
+            return {
+                passed: isPassed,
+                passedChecks,
+                failedChecks,
+                logs: logs.slice(-1500)
+            };
+        }""")
+
         return {
-            "verdict": verdict,
-            "passed": passed,
-            "failed_checks": failed_checks,
-            "passed_checks": passed_checks,
-            "logs": logs or "No console logs captured."
+            "verdict": "PASSED" if eval_data["passed"] else "FAILED",
+            "passed": eval_data["passed"],
+            "failed_checks": eval_data["failedChecks"] or (["Checks did not pass"] if not eval_data["passed"] else []),
+            "passed_checks": eval_data["passedChecks"],
+            "logs": eval_data["logs"] or "No console logs captured."
         }
