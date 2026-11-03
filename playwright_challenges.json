@@ -6,7 +6,7 @@
     "module": "Setup & first test",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 2,
@@ -24,7 +24,7 @@
     "module": "Setup & first test",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 4,
