@@ -33,7 +33,7 @@
     "module": "Setup & first test",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 5,
@@ -42,7 +42,7 @@
     "module": "Setup & first test",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 6,
@@ -51,7 +51,7 @@
     "module": "Setup & first test",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 7,
@@ -69,7 +69,7 @@
     "module": "Setup & first test",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 9,
@@ -87,7 +87,7 @@
     "module": "Locators & auto-waiting",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 11,
