@@ -22,16 +22,16 @@ The agent uses **Playwright** for browser automation and **Google Gemini** (`gem
 
 ## Important: Concurrency & The TargetQA Runner Lock
 
-### Why `--concurrency 1` is Recommended for Single Accounts
-
-When running tests against TargetQA using a single user account:
-1. **TargetQA Server-Side Lock:** TargetQA runs code inside an isolated AWS Lambda execution runner. The backend strictly enforces a **single active execution per user account**:
-   > *"Runtime Error: Another run is still in progress. Wait for it to finish."*
-2. **Lock Collision:** If multiple browser workers click "Submit" simultaneously on the same user account, one worker runs while the others are rejected immediately with a runtime error. While our runner has built-in automated backoff/retry, running with `--concurrency 1` eliminates lock contention and guarantees clean, sequential execution.
-3. **Gemini Free-Tier Limits (15 RPM):** The Gemini free tier is capped at 15 Requests Per Minute. A single challenge makes 2 to 5 requests (Attempt 1 solve, debugging retries, feedback report). Concurrency of 1 ensures requests stay safely within our 12 RPM sliding-window rate limiter without hitting HTTP 429 delays.
-
-> [!NOTE]
-> Concurrency > 1 (`--concurrency 3`) can be used if multiple accounts are pooled or if you are willing to let workers back off and wait for the single runner lock. For deterministic auditing, **`--concurrency 1` is strongly recommended**.
+> [!WARNING]
+> **Why `--concurrency 1` is strongly recommended for single accounts:**
+> 1. **TargetQA Server-Side Single-Runner Lock:** TargetQA provisions an isolated AWS Lambda container for test execution and strictly enforces **only ONE active test execution per user account** at any given moment. If multiple concurrent workers click "Submit" simultaneously using the same credentials, TargetQA immediately rejects the secondary runs with:
+>    ```text
+>    Runtime Error: Another run is still in progress. Wait for it to finish.
+>    ```
+>    While our runner implements automatic backoff-and-retry logic on lock detection, running concurrent workers against a single account causes unnecessary runner contention and queue delays.
+> 2. **Gemini Free-Tier Rate Limits (15 RPM Ceiling):** Each challenge triggers 2 to 5 Gemini API requests (Attempt 1 solve, debugging retries, failure diagnosis, and the comprehensive feedback report). With 3 parallel workers, the suite can fire 6 to 12 requests in under a minute, saturating the Gemini free tier (15 RPM cap) and inducing HTTP 429 rate limit delays.
+>
+> Running with **`--concurrency 1`** guarantees zero runner collisions, eliminates lock wait times, and stays safely within our 12 RPM sliding-window rate limiter. Concurrency > 1 is only recommended when pooling multiple distinct TargetQA user accounts.
 
 ---
 
