@@ -186,7 +186,7 @@
     "module": "Assertions",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 22,
@@ -195,7 +195,7 @@
     "module": "Assertions",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 23,
@@ -204,7 +204,7 @@
     "module": "Assertions",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 24,
@@ -213,7 +213,7 @@
     "module": "Assertions",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 25,
@@ -222,7 +222,7 @@
     "module": "Assertions",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 26,
@@ -231,7 +231,7 @@
     "module": "Assertions",
     "difficulty": "Medium",
     "points": 70,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 27,
@@ -249,7 +249,7 @@
     "module": "Actions & inputs",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 29,
@@ -258,7 +258,7 @@
     "module": "Actions & inputs",
     "difficulty": "Easy",
     "points": 30,
-    "completed": false
+    "completed": true
   },
   {
     "problem_number": 30,
