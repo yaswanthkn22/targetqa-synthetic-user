@@ -1,0 +1,94 @@
+[
+  {
+    "slug": "playwright-install-playwright-and-run-the-example",
+    "title": "Start practising",
+    "num": null,
+    "rawLines": [
+      "Start practising"
+    ]
+  },
+  {
+    "slug": "playwright-write-your-first-end-to-end-test",
+    "title": "Write your first end-to-end test",
+    "num": 2,
+    "rawLines": [
+      "02",
+      "Write your first end-to-end test",
+      "Easy",
+      "12m",
+      "30 pts"
+    ]
+  },
+  {
+    "slug": "playwright-understand-the-test-and-expect-api",
+    "title": "Understand the test and expect API",
+    "num": 3,
+    "rawLines": [
+      "03",
+      "Understand the test and expect API",
+      "Easy",
+      "12m",
+      "30 pts"
+    ]
+  },
+  {
+    "slug": "playwright-use-the-test-generator-codegen",
+    "title": "Use the test generator (codegen)",
+    "num": 4,
+    "rawLines": [
+      "04",
+      "Use the test generator (codegen)",
+      "Easy",
+      "12m",
+      "30 pts"
+    ]
+  },
+  {
+    "slug": "playwright-run-tests-headed-and-in-ui-mode",
+    "title": "Run tests headed and in UI mode",
+    "num": 5,
+    "rawLines": [
+      "05",
+      "Run tests headed and in UI mode",
+      "Easy",
+      "12m",
+      "30 pts"
+    ]
+  },
+  {
+    "slug": "playwright-run-a-single-test-and-a-single-file",
+    "title": "Run a single test and a single file",
+    "num": 6,
+    "rawLines": [
+      "06",
+      "Run a single test and a single file",
+      "Easy",
+      "12m",
+      "30 pts"
+    ]
+  },
+  {
+    "slug": "playwright-configure-the-base-url",
+    "title": "Configure the base URL",
+    "num": 7,
+    "rawLines": [
+      "07",
+      "Configure the base URL",
+      "Medium",
+      "25m",
+      "70 pts"
+    ]
+  },
+  {
+    "slug": "playwright-set-up-the-trace-and-screenshot-options",
+    "title": "Set up the trace and screenshot options",
+    "num": 8,
+    "rawLines": [
+      "08",
+      "Set up the trace and screenshot options",
+      "Medium",
+      "25m",
+      "70 pts"
+    ]
+  }
+]

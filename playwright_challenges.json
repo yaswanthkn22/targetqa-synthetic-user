@@ -1,0 +1,767 @@
+[
+  {
+    "problem_number": 1,
+    "title": "Install Playwright and run the example",
+    "slug": "playwright-install-playwright-and-run-the-example",
+    "module": "Setup & first test",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 2,
+    "title": "Write your first end-to-end test",
+    "slug": "playwright-write-your-first-end-to-end-test",
+    "module": "Setup & first test",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": true
+  },
+  {
+    "problem_number": 3,
+    "title": "Understand the test and expect API",
+    "slug": "playwright-understand-the-test-and-expect-api",
+    "module": "Setup & first test",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 4,
+    "title": "Use the test generator (codegen)",
+    "slug": "playwright-use-the-test-generator-codegen",
+    "module": "Setup & first test",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 5,
+    "title": "Run tests headed and in UI mode",
+    "slug": "playwright-run-tests-headed-and-in-ui-mode",
+    "module": "Setup & first test",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 6,
+    "title": "Run a single test and a single file",
+    "slug": "playwright-run-a-single-test-and-a-single-file",
+    "module": "Setup & first test",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 7,
+    "title": "Configure the base URL",
+    "slug": "playwright-configure-the-base-url",
+    "module": "Setup & first test",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 8,
+    "title": "Set up the trace and screenshot options",
+    "slug": "playwright-set-up-the-trace-and-screenshot-options",
+    "module": "Setup & first test",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 9,
+    "title": "Target elements by role",
+    "slug": "playwright-target-elements-by-role",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 10,
+    "title": "Target elements by label",
+    "slug": "playwright-target-elements-by-label",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 11,
+    "title": "Target elements by placeholder",
+    "slug": "playwright-target-elements-by-placeholder",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 12,
+    "title": "Target elements by text",
+    "slug": "playwright-target-elements-by-text",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 13,
+    "title": "Target elements by test id",
+    "slug": "playwright-target-elements-by-test-id",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 14,
+    "title": "Chain locators to scope a search",
+    "slug": "playwright-chain-locators-to-scope-a-search",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 15,
+    "title": "Filter locators by text and has",
+    "slug": "playwright-filter-locators-by-text-and-has",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 16,
+    "title": "Handle lists with nth and first",
+    "slug": "playwright-handle-lists-with-nth-and-first",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 17,
+    "title": "Assert a locator count",
+    "slug": "playwright-assert-a-locator-count",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 18,
+    "title": "Understand strictness and resolve it",
+    "slug": "playwright-understand-strictness-and-resolve-it",
+    "module": "Locators & auto-waiting",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 19,
+    "title": "Assert an element is visible",
+    "slug": "playwright-assert-an-element-is-visible",
+    "module": "Assertions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 20,
+    "title": "Assert element text content",
+    "slug": "playwright-assert-element-text-content",
+    "module": "Assertions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 21,
+    "title": "Assert an input value",
+    "slug": "playwright-assert-an-input-value",
+    "module": "Assertions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 22,
+    "title": "Assert checked and enabled state",
+    "slug": "playwright-assert-checked-and-enabled-state",
+    "module": "Assertions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 23,
+    "title": "Assert the URL and title",
+    "slug": "playwright-assert-the-url-and-title",
+    "module": "Assertions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 24,
+    "title": "Assert an attribute value",
+    "slug": "playwright-assert-an-attribute-value",
+    "module": "Assertions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 25,
+    "title": "Assert element count",
+    "slug": "playwright-assert-element-count",
+    "module": "Assertions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 26,
+    "title": "Use soft assertions",
+    "slug": "playwright-use-soft-assertions",
+    "module": "Assertions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 27,
+    "title": "Customize the assertion timeout",
+    "slug": "playwright-customize-the-assertion-timeout",
+    "module": "Assertions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 28,
+    "title": "Fill and submit a form",
+    "slug": "playwright-fill-and-submit-a-form",
+    "module": "Actions & inputs",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 29,
+    "title": "Check and uncheck inputs",
+    "slug": "playwright-check-and-uncheck-inputs",
+    "module": "Actions & inputs",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 30,
+    "title": "Select from a dropdown",
+    "slug": "playwright-select-from-a-dropdown",
+    "module": "Actions & inputs",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 31,
+    "title": "Hover to reveal a menu",
+    "slug": "playwright-hover-to-reveal-a-menu",
+    "module": "Actions & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 32,
+    "title": "Upload a file",
+    "slug": "playwright-upload-a-file",
+    "module": "Actions & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 33,
+    "title": "Trigger and verify a download",
+    "slug": "playwright-trigger-and-verify-a-download",
+    "module": "Actions & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 34,
+    "title": "Handle an alert or confirm dialog",
+    "slug": "playwright-handle-an-alert-or-confirm-dialog",
+    "module": "Actions & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 35,
+    "title": "Handle a new page (popup)",
+    "slug": "playwright-handle-a-new-page-popup",
+    "module": "Actions & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 36,
+    "title": "Press keyboard shortcuts",
+    "slug": "playwright-press-keyboard-shortcuts",
+    "module": "Actions & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 37,
+    "title": "Drag and drop",
+    "slug": "playwright-drag-and-drop",
+    "module": "Actions & inputs",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 38,
+    "title": "Use built-in page and context fixtures",
+    "slug": "playwright-use-built-in-page-and-context-fixtures",
+    "module": "Fixtures",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 39,
+    "title": "Write a custom test fixture",
+    "slug": "playwright-write-a-custom-test-fixture",
+    "module": "Fixtures",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 40,
+    "title": "Override a fixture per test",
+    "slug": "playwright-override-a-fixture-per-test",
+    "module": "Fixtures",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 41,
+    "title": "Build an authenticated account fixture",
+    "slug": "playwright-build-an-authenticated-account-fixture",
+    "module": "Fixtures",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 42,
+    "title": "Share worker-scoped state",
+    "slug": "playwright-share-worker-scoped-state",
+    "module": "Fixtures",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 43,
+    "title": "Compose dependent fixtures",
+    "slug": "playwright-compose-dependent-fixtures",
+    "module": "Fixtures",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 44,
+    "title": "Run one spec across three browsers",
+    "slug": "playwright-run-one-spec-across-three-browsers",
+    "module": "Projects & configuration",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 45,
+    "title": "Add a mobile device project",
+    "slug": "playwright-add-a-mobile-device-project",
+    "module": "Projects & configuration",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 46,
+    "title": "Add a setup project for auth",
+    "slug": "playwright-add-a-setup-project-for-auth",
+    "module": "Projects & configuration",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 47,
+    "title": "Make projects depend on setup",
+    "slug": "playwright-make-projects-depend-on-setup",
+    "module": "Projects & configuration",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 48,
+    "title": "Configure per-environment settings",
+    "slug": "playwright-configure-per-environment-settings",
+    "module": "Projects & configuration",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 49,
+    "title": "Tag and grep a subset of tests",
+    "slug": "playwright-tag-and-grep-a-subset-of-tests",
+    "module": "Projects & configuration",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 50,
+    "title": "Wait for a specific response",
+    "slug": "playwright-wait-for-a-specific-response",
+    "module": "Network & mocking",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 51,
+    "title": "Stub a search API response",
+    "slug": "playwright-stub-a-search-api-response",
+    "module": "Network & mocking",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 52,
+    "title": "Mock a payment failure",
+    "slug": "playwright-mock-a-payment-failure",
+    "module": "Network & mocking",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 53,
+    "title": "Assert an outgoing request body",
+    "slug": "playwright-assert-an-outgoing-request-body",
+    "module": "Network & mocking",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 54,
+    "title": "Modify a response in flight",
+    "slug": "playwright-modify-a-response-in-flight",
+    "module": "Network & mocking",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 55,
+    "title": "Abort image and analytics requests",
+    "slug": "playwright-abort-image-and-analytics-requests",
+    "module": "Network & mocking",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 56,
+    "title": "Record and replay network (HAR)",
+    "slug": "playwright-record-and-replay-network-har",
+    "module": "Network & mocking",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 57,
+    "title": "Log in and save storage state",
+    "slug": "playwright-log-in-and-save-storage-state",
+    "module": "Authentication & storage state",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 58,
+    "title": "Reuse storage state across tests",
+    "slug": "playwright-reuse-storage-state-across-tests",
+    "module": "Authentication & storage state",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 59,
+    "title": "Test multiple roles in one run",
+    "slug": "playwright-test-multiple-roles-in-one-run",
+    "module": "Authentication & storage state",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 60,
+    "title": "Isolate accounts per worker",
+    "slug": "playwright-isolate-accounts-per-worker",
+    "module": "Authentication & storage state",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 61,
+    "title": "Handle token expiry mid-session",
+    "slug": "playwright-handle-token-expiry-mid-session",
+    "module": "Authentication & storage state",
+    "difficulty": "Expert",
+    "points": 190,
+    "completed": false
+  },
+  {
+    "problem_number": 62,
+    "title": "Open and read a trace",
+    "slug": "playwright-open-and-read-a-trace",
+    "module": "Debugging & traces",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 63,
+    "title": "Capture screenshots on failure",
+    "slug": "playwright-capture-screenshots-on-failure",
+    "module": "Debugging & traces",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 64,
+    "title": "Record video on failure",
+    "slug": "playwright-record-video-on-failure",
+    "module": "Debugging & traces",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 65,
+    "title": "Use the inspector to step through",
+    "slug": "playwright-use-the-inspector-to-step-through",
+    "module": "Debugging & traces",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 66,
+    "title": "Use retries responsibly",
+    "slug": "playwright-use-retries-responsibly",
+    "module": "Debugging & traces",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 67,
+    "title": "Add annotations and steps",
+    "slug": "playwright-add-annotations-and-steps",
+    "module": "Debugging & traces",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 68,
+    "title": "Add a full-page visual snapshot",
+    "slug": "playwright-add-a-full-page-visual-snapshot",
+    "module": "Visual & accessibility",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 69,
+    "title": "Snapshot a single component",
+    "slug": "playwright-snapshot-a-single-component",
+    "module": "Visual & accessibility",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 70,
+    "title": "Mask a dynamic region",
+    "slug": "playwright-mask-a-dynamic-region",
+    "module": "Visual & accessibility",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 71,
+    "title": "Audit an accessible signup",
+    "slug": "playwright-audit-an-accessible-signup",
+    "module": "Visual & accessibility",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 72,
+    "title": "Test keyboard-only navigation",
+    "slug": "playwright-test-keyboard-only-navigation",
+    "module": "Visual & accessibility",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 73,
+    "title": "Assert ARIA roles and names",
+    "slug": "playwright-assert-aria-roles-and-names",
+    "module": "Visual & accessibility",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 74,
+    "title": "Send a GET and assert the body",
+    "slug": "playwright-send-a-get-and-assert-the-body",
+    "module": "API testing with Playwright",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 75,
+    "title": "Send a POST and assert creation",
+    "slug": "playwright-send-a-post-and-assert-creation",
+    "module": "API testing with Playwright",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 76,
+    "title": "Seed data through the API",
+    "slug": "playwright-seed-data-through-the-api",
+    "module": "API testing with Playwright",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 77,
+    "title": "Authenticate via the API",
+    "slug": "playwright-authenticate-via-the-api",
+    "module": "API testing with Playwright",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 78,
+    "title": "Combine API setup with UI tests",
+    "slug": "playwright-combine-api-setup-with-ui-tests",
+    "module": "API testing with Playwright",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 79,
+    "title": "Validate a response schema",
+    "slug": "playwright-validate-a-response-schema",
+    "module": "API testing with Playwright",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 80,
+    "title": "Mount and test a component",
+    "slug": "playwright-mount-and-test-a-component",
+    "module": "Components, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 81,
+    "title": "Test component props and events",
+    "slug": "playwright-test-component-props-and-events",
+    "module": "Components, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 82,
+    "title": "Run tests fully parallel",
+    "slug": "playwright-run-tests-fully-parallel",
+    "module": "Components, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 83,
+    "title": "Shard tests across CI machines",
+    "slug": "playwright-shard-tests-across-ci-machines",
+    "module": "Components, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 84,
+    "title": "Cache browsers in CI",
+    "slug": "playwright-cache-browsers-in-ci",
+    "module": "Components, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 85,
+    "title": "Publish the HTML report in CI",
+    "slug": "playwright-publish-the-html-report-in-ci",
+    "module": "Components, parallel & CI",
+    "difficulty": "Expert",
+    "points": 190,
+    "completed": false
+  }
+]
