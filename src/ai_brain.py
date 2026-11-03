@@ -164,26 +164,49 @@ Analyze honestly:
         await gemini_rate_limiter.acquire()
 
         prompt = f"""
-You are an expert QA learner and curriculum auditor who just attempted this challenge:
-Challenge: {title}
-Passed: {passed} (in {attempts_count} attempts)
+You are an expert QA curriculum reviewer, pedagogy specialist, and automation engineer auditing this challenge from the perspective of a real candidate.
 
-Instructions shown to user:
+Challenge Title: {title}
+Status: {'PASSED' if passed else 'FAILED'} (Completed in {attempts_count} attempt(s))
+
+Instructions shown to candidate on screen:
 {instructions}
 
-Outcome summary:
-Final Code:
-{history[-1]['code'] if history else ''}
+Candidate Attempt History & Outcome:
+Final Code Submitted:
+{history[-1]['code'] if history else 'None'}
 
 Failed Checks (if any):
 {history[-1].get('failed_checks', []) if history else []}
 
-Provide an honest, unvarnished critique from the perspective of a real user:
-- How deep was the question?
-- Were task details clear or ambiguous?
-- Were instructions sufficient without external guessing?
-- What exact details or selectors were missing that should be added?
-- Are acceptance criteria transparent and understandable?
+Passed Checks:
+{history[-1].get('passed_checks', []) if history else []}
+
+Runner Logs:
+{history[-1].get('logs', '') if history else ''}
+
+Conduct a meticulous, highly specific audit across the following dimensions:
+
+1. QUESTION DEPTH & REAL-WORLD REALISM (1-5):
+   - Is this a trivial toy exercise (1-2) or a realistic, production-relevant E2E QA scenario (3-5)?
+   - Does it teach proper automation principles (resilience, web-first assertions, auto-waiting) or promote fragile patterns?
+
+2. TASK INSTRUCTIONS VS ACCEPTANCE CRITERIA ALIGNMENT:
+   - Carefully cross-check the numbered task steps against the acceptance criteria checks.
+   - Are there hidden expectations (e.g. the acceptance criteria expects a click or navigation that wasn't mentioned in the task steps)?
+   - Are locator hints (e.g. role, label, text, id) accurate and unambiguous?
+
+3. INSTRUCTION SUFFICIENCY & ZERO-SHOT CLARITY:
+   - Could a candidate write working automation code strictly by reading the description tab without inspecting the HTML source or guessing?
+   - What specific information, element selectors, routing details (e.g. hash vs path), or text strings were missing?
+
+4. ACTIONABLE IMPROVEMENTS FOR CURRICULUM AUTHORS:
+   - Provide concrete, exact additions: provide exact selector strings, code snippets, or notes that should be added to the description to make the challenge bulletproof.
+
+5. ERROR FEEDBACK & DIAGNOSTIC QUALITY:
+   - How helpful were the error messages and failed check descriptions when the test failed? Did they guide the user to the fix or cause confusion?
+
+Be candid, precise, and constructive.
 """
         response = await self.client.aio.models.generate_content(
             model=self.model,
