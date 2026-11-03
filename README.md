@@ -6,17 +6,29 @@ The agent uses **Playwright** for browser automation and **Google Gemini** (`gem
 
 ---
 
-## Current Curriculum Audit Progress
+## Full Curriculum Audit Results (All 85 Challenges)
 
 - **Track:** Playwright E2E Testing (`https://targetqa.com/playwright`)
-- **Total Track Questions:** 85 challenges mapped in [`playwright_challenges.json`](playwright_challenges.json)
-- **Current Audited Range:** Questions 1–20
-- **Current Pass Rate:** **17 / 20 (85%)**
-  - **Passed (17):** #1, #2, #3, #4, #5, #6, #8, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19
-  - **Failed Curriculum Issues (3):**
-    - **#7 (`playwright-configure-the-base-url`):** The challenge requires `page.goto('/')`, but the single-file web editor does not allow configuring `playwright.config.ts`, making base URL relative routing fail.
-    - **#9 (`playwright-target-elements-by-role`):** The instructions ask for `getByRole('button', { name: /checkout/i })`, but multiple DOM buttons share this name, triggering strict mode violations without selector disambiguation instructions.
-    - **#20 (`playwright-assert-element-text-content`):** The task description instructs asserting `#page-title` and `#hero-banner`, but the backend validator requires `expect(page).toHaveTitle()` on the `#document` title, which was never mentioned in the task instructions.
+- **Total Track Questions Audited:** **85 / 85 challenges (100% complete)**
+- **Overall Track Pass Rate:** **46 / 85 passed (54.1%)**
+- **Catalog State:** Live completion state tracked in [`playwright_challenges.json`](playwright_challenges.json)
+
+### Module-by-Module Breakdown
+
+| Module | Challenges Audited | Passed | Pass Rate | Key Pedagogical / Platform Takeaways |
+| :--- | :---: | :---: | :---: | :--- |
+| **Locators & auto-waiting** | 10 | 9 | **90.0%** | Exceptional. Teaches `getByRole`, `getByLabel`, `getByPlaceholder`, `getByTestId`, chaining, filtering, and `.nth()`. Minor strict mode issue on #9. |
+| **Setup & first test** | 8 | 7 | **87.5%** | Strong foundational module. Only #7 failed due to missing `playwright.config.ts` editor for relative `baseURL`. |
+| **Fixtures** | 6 | 5 | **83.3%** | Excellent. Custom fixtures (`test.extend`), worker state, and fixture overrides executed flawlessly. |
+| **Assertions** | 9 | 7 | **77.8%** | Solid web-first assertions. #20 failed because the validator checks `document.title` while instructions ask for `#page-title`. |
+| **Projects & configuration** | 6 | 4 | **66.7%** | Single-file editor makes multi-project and `process.env` configuration difficult in a sandboxed runner (#45, #48). |
+| **Authentication & storage state** | 5 | 3 | **60.0%** | Authentication flows pass well. #58 failed due to Node.js `fs` file I/O restrictions in the Lambda sandbox. |
+| **Debugging & traces** | 6 | 3 | **50.0%** | Reading traces (#62) and failure screenshots (#63) pass. Inspector (#65) cannot run in headless cloud runners. |
+| **Visual & accessibility** | 6 | 3 | **50.0%** | Accessibility audits (ARIA, keyboard navigation) pass (100%). Visual snapshot tests (#68–#70) fail because single-file sandboxes lack baseline golden image storage. |
+| **Components, parallel & CI** | 6 | 2 | **33.3%** | Component testing (#80, #81) passes. CI workflows (#82–#85) fail because there is no GitHub Actions YAML editor in the lab. |
+| **Actions & inputs** | 10 | 3 | **30.0%** | Dropdowns, dialogs, and uploads suffer from DOM element ID mismatches (#27, #30, #34) and instant hover dismissals in headless environments (#31). |
+| **Network & mocking** | 7 | 0 | **0.0%** | Critical platform barrier: Grader checks unannounced UI checkpoints (#50), and mock payload schemas crashed the client-side React app (#51). |
+| **API testing with Playwright** | 6 | 0 | **0.0%** | Critical pedagogical mismatch: Prompts ask for backend HTTP API requests, but the automated grader strictly checks for the presence of TargetQA UI console elements (#base-url, #method-select). |
 
 ---
 
