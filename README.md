@@ -2,7 +2,40 @@
 
 A production-grade, black-box automated testing agent that simulates a real QA engineer / candidate attempting practice challenges on [TargetQA](https://targetqa.com).
 
-Supports full automated auditing for both **Playwright** and **Selenium** tracks using **Playwright** for browser automation and **Google Gemini** (`gemini-3.1-flash-lite`) for zero-knowledge reasoning, human-like iterative debugging, and candid pedagogical auditing.
+Supports full automated auditing for both **Playwright** and **Selenium** tracks using **Playwright** for browser automation and **Google Gemini** (`gemini-3.5-flash-lite`) for zero-knowledge reasoning, human-like iterative debugging, and candid pedagogical auditing.
+
+---
+
+## 🎯 Current Focus & Next Milestone: Selenium Track Audit (Action Required)
+
+> [!IMPORTANT]
+> **ATTENTION FOR COLLABORATORS & AI AGENTS:**
+> - **Playwright Track Status:** Fully audited (85/85 challenges complete). See historical results and module breakdown below.
+> - **CURRENT ACTIVE TASK:** The **Selenium Track** (`https://targetqa.com/selenium`) now **needs to be tested and audited end-to-end**.
+> - **Catalog File:** [`selenium_challenges.json`](selenium_challenges.json) contains all **126 questions across 12 modules**.
+> - **Execution Mode:** Default language is **Python** (`Selenium 4 + pytest`), with optional support for **Java** (`Selenium 4 + JUnit 5`) via `--lang java`.
+> - **Concurrency Rule:** ALWAYS use **`--concurrency 1`** to avoid TargetQA's single-runner cloud container lock.
+>
+> ### 🚀 Quickstart Commands to Test Selenium:
+> ```bash
+> # 1. View the full 126-question Selenium curriculum and completion state:
+> python -m src.runner --track selenium --list
+> # Or using shorthand:
+> python -m src.runner -s -l
+>
+> # 2. Audit the first batch of Selenium questions (1 to 10):
+> python -m src.runner --track selenium --range 1-10 --concurrency 1
+>
+> # 3. Audit subsequent batches:
+> python -m src.runner --track selenium --range 11-20 --concurrency 1
+> python -m src.runner --track selenium --range 21-30 --concurrency 1
+>
+> # 4. Audit a specific question number (e.g. #13 "Find an element by ID"):
+> python -m src.runner --track selenium --numbers 13 --concurrency 1
+>
+> # 5. Run with Java instead of Python:
+> python -m src.runner --track selenium --lang java --numbers 1 --concurrency 1
+> ```
 
 ---
 
@@ -149,7 +182,7 @@ python -m src.runner --slug selenium-launch-chrome-and-open-a-url
                    ┌─────────────────────────────────┴─────────────────────────────────┐
                    ▼                                                                   ▼
        [src/browser_actions.py]                                                 [src/ai_brain.py]
-  - Persistent login (auth.json)                                         - gemini-3.1-flash-lite
+  - Persistent login (auth.json)                                         - gemini-3.5-flash-lite
   - Pure screen DOM extraction                                           - Zero-knowledge solver (Att. 1)
   - Monaco editor lazy-mount injection                                    - Human debugging loop (Att. 2 & 3)
   - Run/Submit live-stream monitoring                                     - Deep failure post-mortem
@@ -161,7 +194,7 @@ python -m src.runner --slug selenium-launch-chrome-and-open-a-url
                                         ├── report.md
                                         ├── feedback_report.json
                                         ├── failure_diagnosis.json (if failed)
-                                        ├── code_attempt_*.ts
+                                        ├── code_attempt_* (.py / .ts / .java)
                                         └── *.png (screenshots)
 ```
 
@@ -188,7 +221,7 @@ Every completed challenge generates a candid report graded by an AI acting as a 
 ```env
 # Gemini API Key (https://aistudio.google.com)
 GEMINI_API_KEY=AIzaSy...
-GEMINI_MODEL=gemini-3.1-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
 
 # TargetQA Credentials
 TARGETQA_BASE_URL=https://targetqa.com
