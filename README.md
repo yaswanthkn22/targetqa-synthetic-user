@@ -244,16 +244,35 @@ Audit results are saved in `reports/<challenge_slug>/`:
 
 ```text
 reports/
-├── summary.json                                    # Aggregated batch results
-└── playwright-assert-element-text-content/
-    ├── report.md                                   # Comprehensive human-readable audit report
-    ├── feedback_report.json                        # Structured rubric scores & critique
-    ├── failure_diagnosis.json                      # In-depth post-mortem (generated on 3/3 failure)
-    ├── code_attempt_1.ts                           # Code written on Attempt 1
-    ├── code_attempt_2.ts                           # Code written on Attempt 2
-    ├── code_attempt_3.ts                           # Code written on Attempt 3
-    ├── 00_initial_workspace.png                    # Screen state before execution
-    ├── attempt1_result.png                         # Result state after Attempt 1
-    ├── attempt2_result.png                         # Result state after Attempt 2
-    └── attempt3_result.png                         # Result state after Attempt 3
+├── summary.json                                    # Aggregated batch results (latest run)
+├── summary_playwright.json                         # Playwright track aggregate summary
+├── summary_selenium.json                           # Selenium track aggregate summary
+│
+├── selenium-launch-chrome-and-open-a-url/          # Example PASSED challenge (resolved in 2 attempts)
+│   ├── report.md                                   # Comprehensive audit report with ratings & review
+│   ├── feedback_report.json                        # Structured rubric scores (depth, clarity, sufficiency)
+│   ├── code_attempt_1.py                           # Python test code attempted on Attempt 1
+│   ├── code_attempt_2.py                           # Python test code revised on Attempt 2
+│   ├── 00_initial_workspace.png                    # Screen state before execution
+│   ├── attempt1_result.png                         # Result state after Attempt 1
+│   └── attempt2_result.png                         # Result state after Attempt 2
+│
+└── <failing-challenge-slug>/                       # Example FAILED challenge (failed after 3 attempts)
+    ├── report.md                                   # Full audit report with Section 4 Deep Post-Mortem
+    ├── feedback_report.json                        # Rubric ratings & critique
+    ├── failure_diagnosis.json                      # In-depth post-mortem (user intent, root cause, platform bugs)
+    ├── code_attempt_1.py                           # Attempt 1 code (.py / .ts / .java)
+    ├── code_attempt_2.py                           # Attempt 2 code (.py / .ts / .java)
+    ├── code_attempt_3.py                           # Attempt 3 code (.py / .ts / .java)
+    ├── 00_initial_workspace.png                    # Initial screen
+    ├── attempt1_result.png                         # Attempt 1 validation results
+    ├── attempt2_result.png                         # Attempt 2 validation results
+    └── attempt3_result.png                         # Attempt 3 validation results
 ```
+
+> [!NOTE]
+> `failure_diagnosis.json` is automatically generated for **both Selenium and Playwright** whenever a challenge fails across all 3 attempts. It captures:
+> 1. `user_intent`: What the user understood from the instructions.
+> 2. `attempt_analysis`: Chronological breakdown of what was tried in each attempt.
+> 3. `root_cause`: The precise technical reason why validation failed.
+> 4. `critique_of_problem`: Analysis of whether failure was due to ambiguous instructions, missing selector hints, or platform/grader bugs.
