@@ -276,3 +276,27 @@ reports/
 > 2. `attempt_analysis`: Chronological breakdown of what was tried in each attempt.
 > 3. `root_cause`: The precise technical reason why validation failed.
 > 4. `critique_of_problem`: Analysis of whether failure was due to ambiguous instructions, missing selector hints, or platform/grader bugs.
+
+---
+
+## Module / Topic Document Compiler (`compile_module_reports.py`)
+
+To aggregate individual challenge JSONs, code attempts, feedback reports, and failure diagnoses into a **single consolidated document per module / topic**, run:
+
+```bash
+# Compile all modules for Playwright track (default):
+python compile_module_reports.py
+
+# Compile all modules for Selenium track:
+python compile_module_reports.py --track selenium
+
+# Compile all modules across both tracks:
+python compile_module_reports.py --track all
+
+# Compile a specific topic only:
+python compile_module_reports.py --module "Setup & first test"
+```
+
+Outputs are saved in `reports/by_module/`:
+- `<track>_<module_slug>.json`: Single document containing the module summary and list of problem dictionaries with embedded `feedback_report`, `failure_diagnosis`, and `code_attempts`.
+- `<track>_<module_slug>.md`: Accompanying formatted Markdown document for rapid review.
