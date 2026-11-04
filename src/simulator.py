@@ -15,7 +15,7 @@ class ChallengeSimulator:
     def __init__(self, brain: AIBrain):
         self.brain = brain
 
-    async def run(self, context: BrowserContext, slug: str) -> dict:
+    async def run(self, context: BrowserContext, slug: str, language: str | None = None) -> dict:
         """Executes full synthetic user journey for a challenge with up to 3 retries."""
         challenge_dir = settings.reports_dir / slug
         challenge_dir.mkdir(parents=True, exist_ok=True)
@@ -28,7 +28,7 @@ class ChallengeSimulator:
             console.print(f"[bold cyan][Worker][/bold cyan] Starting challenge: [underline]{slug}[/underline]")
             
             # Step 1: Read challenge from screen
-            screen_data = await BrowserActions.read_challenge_screen(page, slug)
+            screen_data = await BrowserActions.read_challenge_screen(page, slug, language=language)
             title = screen_data.get("title", slug)
             instructions = screen_data.get("instructions", "")
             starter_code = screen_data.get("starter_code", "")
@@ -58,7 +58,8 @@ class ChallengeSimulator:
                     console.print(f"[yellow][User Thought][/yellow] {thought_process}")
 
                 # Save code file for this attempt
-                (challenge_dir / f"code_attempt_{attempt}.ts").write_text(code, encoding="utf-8")
+                ext = ".py" if ("def " in code or "import pytest" in code) else (".java" if ("class " in code and ("@Test" in code or "public void" in code)) else ".ts")
+                (challenge_dir / f"code_attempt_{attempt}{ext}").write_text(code, encoding="utf-8")
 
                 # Inject code and submit
                 await BrowserActions.write_code_to_editor(page, code)
@@ -165,6 +166,8 @@ class ChallengeSimulator:
 ## 3. Attempts Timeline
 """
         for att in attempts_history:
+            code_text = att['code']
+            code_lang = "python" if ("def " in code_text or "import pytest" in code_text) else ("java" if ("class " in code_text and ("@Test" in code_text or "public void" in code_text)) else "typescript")
             md += f"""
 ### Attempt {att['attempt']} - Verdict: **{att['verdict']}**
 {f"**Learner's Thought Process:** {att['thought_process']}" if att['thought_process'] else ""}
@@ -172,8 +175,8 @@ class ChallengeSimulator:
 - **Failed Checks:** {att['failed_checks']}
 - **Passed Checks:** {att['passed_checks']}
 
-```typescript
-{att['code']}
+```{code_lang}
+{code_text}
 ```
 """
 

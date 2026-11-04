@@ -24,23 +24,30 @@ from .browser_actions import BrowserActions
 from .simulator import ChallengeSimulator
 
 console = Console()
-CHALLENGES_FILE = ROOT_DIR / "playwright_challenges.json"
 
-def load_catalog() -> list[dict]:
+def get_catalog_file(track: str) -> Path:
+    """Returns the JSON catalog file path for the given track."""
+    if track == "selenium":
+        return ROOT_DIR / "selenium_challenges.json"
+    return ROOT_DIR / "playwright_challenges.json"
+
+def load_catalog(track: str) -> list[dict]:
     """Loads challenges catalog with problem numbers and completion status."""
-    if not CHALLENGES_FILE.exists():
+    catalog_file = get_catalog_file(track)
+    if not catalog_file.exists():
         return []
-    with open(CHALLENGES_FILE, "r", encoding="utf-8") as f:
+    with open(catalog_file, "r", encoding="utf-8") as f:
         return json.load(f)
 
-def save_catalog(catalog: list[dict]):
+def save_catalog(catalog: list[dict], track: str):
     """Persists updated completion status."""
-    with open(CHALLENGES_FILE, "w", encoding="utf-8") as f:
+    catalog_file = get_catalog_file(track)
+    with open(catalog_file, "w", encoding="utf-8") as f:
         json.dump(catalog, f, indent=2)
 
-def mark_completed(slug: str, passed: bool):
+def mark_completed(slug: str, passed: bool, track: str):
     """Marks challenge as completed if passed."""
-    catalog = load_catalog()
+    catalog = load_catalog(track)
     updated = False
     for item in catalog:
         if item.get("slug") == slug:
@@ -49,11 +56,12 @@ def mark_completed(slug: str, passed: bool):
                 updated = True
             break
     if updated:
-        save_catalog(catalog)
+        save_catalog(catalog, track)
 
-def print_catalog_list(catalog: list[dict]):
-    """Displays formatted table of all 85 challenges."""
-    table = Table(title="TargetQA Playwright Curriculum (85 Questions)", show_header=True, header_style="bold magenta")
+def print_catalog_list(catalog: list[dict], track: str):
+    """Displays formatted table of challenges for the chosen track."""
+    track_title = "Selenium" if track == "selenium" else "Playwright"
+    table = Table(title=f"TargetQA {track_title} Curriculum ({len(catalog)} Questions)", show_header=True, header_style="bold magenta")
     table.add_column("#", justify="right", style="cyan")
     table.add_column("Title", style="white")
     table.add_column("Slug", style="dim")
@@ -73,13 +81,15 @@ def print_catalog_list(catalog: list[dict]):
         )
     console.print(table)
 
-async def run_batch(challenges_to_run: list[dict], concurrency: int):
+async def run_batch(challenges_to_run: list[dict], concurrency: int, track: str, language: str | None = None):
     settings.reports_dir.mkdir(parents=True, exist_ok=True)
     brain = AIBrain()
     simulator = ChallengeSimulator(brain)
     semaphore = asyncio.Semaphore(concurrency)
 
-    console.print(f"[bold green]TargetQA Synthetic AI User Suite[/bold green]")
+    track_title = "Selenium" if track == "selenium" else "Playwright"
+    console.print(f"[bold green]TargetQA Synthetic AI User Suite ({track_title})[/bold green]")
+    console.print(f"Track: [bold cyan]{track_title}[/bold cyan] | Language: [bold cyan]{language}[/bold cyan]")
     console.print(f"Total Challenges Selected: [bold cyan]{len(challenges_to_run)}[/bold cyan]")
     console.print(f"Concurrency: [bold yellow]{concurrency}[/bold yellow] (Worker limit)")
     console.print(f"AI Model: [bold magenta]{settings.gemini_model}[/bold magenta]\n")
@@ -90,7 +100,7 @@ async def run_batch(challenges_to_run: list[dict], concurrency: int):
             channel=settings.browser_channel
         )
 
-        # Authenticate once to generate auth.json
+        # Authenticate once to generate/reuse auth.json
         context = await BrowserActions.ensure_authenticated_context(browser)
 
         async def worker(item: dict):
@@ -99,15 +109,17 @@ async def run_batch(challenges_to_run: list[dict], concurrency: int):
             title = item.get("title", slug)
 
             async with semaphore:
-                console.print(f"\n[bold blue]━━━ Question #{prob_num}: {title} ━━━[/bold blue]")
+                console.print(f"\n[bold blue]━━━ [{track_title.upper()}] Question #{prob_num}: {title} ━━━[/bold blue]")
                 challenge_context = await browser.new_context(
                     storage_state=str(settings.auth_state_path) if settings.auth_state_path.exists() else None,
                     viewport={"width": 1440, "height": 900}
                 )
                 try:
-                    result = await simulator.run(challenge_context, slug)
-                    if result and result.get("passed"):
-                        mark_completed(slug, True)
+                    result = await simulator.run(challenge_context, slug, language=language)
+                    if result:
+                        result["problem_number"] = prob_num
+                        if result.get("passed"):
+                            mark_completed(slug, True, track)
                     return result
                 except Exception as err:
                     console.print(f"[red][ERROR][/red] Failed challenge #{prob_num} ({slug}): {err}")
@@ -122,7 +134,7 @@ async def run_batch(challenges_to_run: list[dict], concurrency: int):
         await browser.close()
 
     # Format summary table
-    table = Table(title="TargetQA Synthetic User Audit Summary", show_header=True, header_style="bold magenta")
+    table = Table(title=f"TargetQA Synthetic User Audit Summary ({track_title})", show_header=True, header_style="bold magenta")
     table.add_column("#", justify="right", style="cyan")
     table.add_column("Challenge Slug", style="white")
     table.add_column("Verdict", style="bold")
@@ -156,14 +168,17 @@ async def run_batch(challenges_to_run: list[dict], concurrency: int):
     console.print("\n")
     console.print(table)
 
-    summary_file = settings.reports_dir / "summary.json"
+    summary_file = settings.reports_dir / f"summary_{track}.json"
     summary_file.write_text(json.dumps(summary_records, indent=2), encoding="utf-8")
+    
+    # Also write default summary.json for backward compatibility
+    (settings.reports_dir / "summary.json").write_text(json.dumps(summary_records, indent=2), encoding="utf-8")
     console.print(f"\n[green]Executive summary saved to: {summary_file}[/green]")
 
-def resolve_challenges_to_run(args, catalog: list[dict]) -> list[dict]:
+def resolve_challenges_to_run(args, catalog: list[dict], track: str) -> list[dict]:
     """Filters catalog by range, numbers, or slugs."""
     if args.list:
-        print_catalog_list(catalog)
+        print_catalog_list(catalog, track)
         sys.exit(0)
 
     # 1. By exact numbers: --numbers 1,2,5 or -n 1,2,5
@@ -220,31 +235,57 @@ def resolve_challenges_to_run(args, catalog: list[dict]) -> list[dict]:
     return uncompleted[:5]
 
 def main():
-    parser = argparse.ArgumentParser(description="TargetQA Synthetic User Runner")
-    parser.add_argument("--list", "-l", action="store_true", help="List all 85 Playwright challenges and completion status")
+    parser = argparse.ArgumentParser(description="TargetQA Synthetic User Runner (Playwright & Selenium Tracks)")
+    parser.add_argument("--track", "-t", type=str, choices=["playwright", "selenium"], default=None,
+                        help="Curriculum track to audit: 'playwright' or 'selenium' (default: playwright)")
+    parser.add_argument("--selenium", "-s", action="store_true", help="Shortcut flag to audit Selenium track")
+    parser.add_argument("--playwright", "-p", action="store_true", help="Shortcut flag to audit Playwright track")
+    parser.add_argument("--lang", type=str, default=None,
+                        help="Language override for starter code and submission (e.g. 'python', 'java', 'typescript')")
+
+    parser.add_argument("--list", "-l", action="store_true", help="List challenges and completion status for selected track")
     parser.add_argument("--range", "-r", type=str, help="Run questions by range, e.g. --range 1-10")
     parser.add_argument("--numbers", "-n", type=str, help="Run specific question numbers, e.g. --numbers 1,2,5")
     parser.add_argument("--start", type=int, help="Start problem number (e.g. 1)")
     parser.add_argument("--end", type=int, help="End problem number (e.g. 10)")
     parser.add_argument("--slug", type=str, help="Single challenge slug to audit")
     parser.add_argument("--slugs", type=str, help="Comma-separated challenge slugs")
-    parser.add_argument("--all", "-a", action="store_true", help="Run all 85 challenges")
-    parser.add_argument("--concurrency", "-c", type=int, default=1, help="Parallel worker count (default: 1 for one-by-one; pass 3 for 3 at once)")
+    parser.add_argument("--all", "-a", action="store_true", help="Run all challenges in track")
+    parser.add_argument("--concurrency", "-c", type=int, default=1, help="Parallel worker count (default: 1 for one-by-one)")
     
     args = parser.parse_args()
-    catalog = load_catalog()
+
+    # Determine active track
+    if args.selenium:
+        track = "selenium"
+    elif args.playwright:
+        track = "playwright"
+    elif args.track:
+        track = args.track.lower()
+    else:
+        track = "playwright"
+
+    # Determine default language if not explicitly provided
+    language = args.lang
+    if not language:
+        if track == "selenium":
+            language = "python"
+        else:
+            language = "typescript"
+
+    catalog = load_catalog(track)
 
     if not catalog:
-        console.print("[red]No challenges found in playwright_challenges.json![/red]")
+        console.print(f"[red]No challenges found in {get_catalog_file(track).name}![/red]")
         sys.exit(1)
 
-    challenges = resolve_challenges_to_run(args, catalog)
+    challenges = resolve_challenges_to_run(args, catalog, track)
 
     if not challenges:
         console.print("[yellow]No matching challenges selected to run.[/yellow]")
         sys.exit(0)
 
-    asyncio.run(run_batch(challenges, args.concurrency))
+    asyncio.run(run_batch(challenges, args.concurrency, track=track, language=language))
 
 if __name__ == "__main__":
     main()

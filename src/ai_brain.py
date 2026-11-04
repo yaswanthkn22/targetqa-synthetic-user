@@ -22,7 +22,7 @@ class FeedbackReport(BaseModel):
 
 class RetrySolution(BaseModel):
     user_thought_process: str = Field(description="What the user thinks went wrong based on screen error output and instructions")
-    code: str = Field(description="Revised, complete Playwright test code")
+    code: str = Field(description="Revised, complete runnable test code matching the framework and language")
 
 class FailureDiagnosis(BaseModel):
     user_intent: str = Field(description="What the user originally understood from the question instructions")
@@ -37,7 +37,7 @@ class AIBrain:
 
     def _strip_markdown_code(self, raw: str) -> str:
         raw = raw.strip()
-        match = re.search(r"```(?:typescript|javascript|python|ts|js)?\s*([\s\S]*?)```", raw)
+        match = re.search(r"```(?:typescript|javascript|python|java|csharp|cs|ts|js|py)?\s*([\s\S]*?)```", raw)
         return match.group(1).strip() if match else raw
 
     @retry(wait=wait_exponential(multiplier=2, min=4, max=30), stop=stop_after_attempt(5))
@@ -50,8 +50,11 @@ You are a QA automation engineer solving a practice challenge on TargetQA.
 RULES:
 1. You have ZERO external knowledge of this challenge beyond what is written below.
 2. Read the instructions, objective, and acceptance criteria carefully.
-3. Write clean, complete, executable Playwright test code (in TypeScript/JavaScript).
-4. CRITICAL: You do NOT run bash/terminal/CLI commands (e.g. never output 'npx playwright test ...'). You only edit the online code editor in the browser. Output the complete Playwright test specification: import {{ test, expect }} from '@playwright/test'; test('...', async ({{ page }}) => {{ ... }});
+3. Write clean, complete, executable test code matching the exact framework and language of the starter code rendered on screen:
+   - If starter code is Python (e.g. pytest + Selenium / Playwright), write complete Python test code.
+   - If starter code is Java (e.g. JUnit 5 + Selenium / Playwright), write complete Java test code.
+   - If starter code is TypeScript / JavaScript (e.g. @playwright/test), write complete TypeScript / JavaScript test code.
+4. CRITICAL: You do NOT run bash/terminal/CLI commands (e.g. never output 'npx playwright test ...' or 'pytest ...'). You only edit the online code editor in the browser. Output the complete test code specification ready to run.
 5. Output ONLY the code block without markdown chatter.
 
 Challenge Title: {title}
@@ -99,7 +102,7 @@ Console / Runner Logs:
 
 As a human user who only has the instructions and this error message on screen:
 1. Explain what you think went wrong and how you plan to fix it.
-2. Provide the complete revised Playwright test code to paste into the editor (do NOT output CLI commands, only runnable test code).
+2. Provide the complete revised test code to paste into the editor (matching the starter code's language and framework; do NOT output CLI commands, only runnable test code).
 """
         response = await self.client.aio.models.generate_content(
             model=self.model,

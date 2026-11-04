@@ -1,0 +1,1136 @@
+[
+  {
+    "problem_number": 1,
+    "title": "Launch Chrome and open a URL",
+    "slug": "selenium-launch-chrome-and-open-a-url",
+    "module": "Setup & first script",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": true
+  },
+  {
+    "problem_number": 2,
+    "title": "Launch Firefox and open a URL",
+    "slug": "selenium-launch-firefox-and-open-a-url",
+    "module": "Setup & first script",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 3,
+    "title": "Read the page title and assert it",
+    "slug": "selenium-read-the-page-title-and-assert-it",
+    "module": "Setup & first script",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 4,
+    "title": "Read the current URL and assert it",
+    "slug": "selenium-read-the-current-url-and-assert-it",
+    "module": "Setup & first script",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 5,
+    "title": "Maximize and set the window size",
+    "slug": "selenium-maximize-and-set-the-window-size",
+    "module": "Setup & first script",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 6,
+    "title": "Navigate back, forward, and refresh",
+    "slug": "selenium-navigate-back-forward-and-refresh",
+    "module": "Setup & first script",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 7,
+    "title": "Close a tab vs quit the driver",
+    "slug": "selenium-close-a-tab-vs-quit-the-driver",
+    "module": "Setup & first script",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 8,
+    "title": "Configure a headless browser run",
+    "slug": "selenium-configure-a-headless-browser-run",
+    "module": "Setup & first script",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 9,
+    "title": "Set a page load timeout",
+    "slug": "selenium-set-a-page-load-timeout",
+    "module": "Setup & first script",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 10,
+    "title": "Manage driver binaries automatically",
+    "slug": "selenium-manage-driver-binaries-automatically",
+    "module": "Setup & first script",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 11,
+    "title": "Add browser launch options and arguments",
+    "slug": "selenium-add-browser-launch-options-and-arguments",
+    "module": "Setup & first script",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 12,
+    "title": "Capture a screenshot of the page",
+    "slug": "selenium-capture-a-screenshot-of-the-page",
+    "module": "Setup & first script",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 13,
+    "title": "Find an element by ID",
+    "slug": "selenium-find-an-element-by-id",
+    "module": "Locators & the DOM",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 14,
+    "title": "Find an element by name",
+    "slug": "selenium-find-an-element-by-name",
+    "module": "Locators & the DOM",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 15,
+    "title": "Find an element by class name",
+    "slug": "selenium-find-an-element-by-class-name",
+    "module": "Locators & the DOM",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 16,
+    "title": "Find an element by link text",
+    "slug": "selenium-find-an-element-by-link-text",
+    "module": "Locators & the DOM",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 17,
+    "title": "Find an element by partial link text",
+    "slug": "selenium-find-an-element-by-partial-link-text",
+    "module": "Locators & the DOM",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 18,
+    "title": "Find an element by tag name",
+    "slug": "selenium-find-an-element-by-tag-name",
+    "module": "Locators & the DOM",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 19,
+    "title": "Locate an element with a CSS selector",
+    "slug": "selenium-locate-an-element-with-a-css-selector",
+    "module": "Locators & the DOM",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 20,
+    "title": "Locate an element with XPath",
+    "slug": "selenium-locate-an-element-with-xpath",
+    "module": "Locators & the DOM",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 21,
+    "title": "Write an attribute-based CSS selector",
+    "slug": "selenium-write-an-attribute-based-css-selector",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 22,
+    "title": "Write an XPath using contains and text",
+    "slug": "selenium-write-an-xpath-using-contains-and-text",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 23,
+    "title": "Use CSS combinators (child and descendant)",
+    "slug": "selenium-use-css-combinators-child-and-descendant",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 24,
+    "title": "Traverse to a parent with XPath axes",
+    "slug": "selenium-traverse-to-a-parent-with-xpath-axes",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 25,
+    "title": "Choose CSS over brittle absolute XPath",
+    "slug": "selenium-choose-css-over-brittle-absolute-xpath",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 26,
+    "title": "Find all matching elements and count them",
+    "slug": "selenium-find-all-matching-elements-and-count-them",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 27,
+    "title": "Use relative (friendly) locators",
+    "slug": "selenium-use-relative-friendly-locators",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 28,
+    "title": "Build a resilient checkout locator",
+    "slug": "selenium-build-a-resilient-checkout-locator",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 29,
+    "title": "Locate a nested element from a parent",
+    "slug": "selenium-locate-a-nested-element-from-a-parent",
+    "module": "Locators & the DOM",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 30,
+    "title": "Handle duplicate matches deterministically",
+    "slug": "selenium-handle-duplicate-matches-deterministically",
+    "module": "Locators & the DOM",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 31,
+    "title": "Click a button and verify navigation",
+    "slug": "selenium-click-a-button-and-verify-navigation",
+    "module": "Interactions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 32,
+    "title": "Type into a text field",
+    "slug": "selenium-type-into-a-text-field",
+    "module": "Interactions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 33,
+    "title": "Clear and re-enter input",
+    "slug": "selenium-clear-and-re-enter-input",
+    "module": "Interactions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 34,
+    "title": "Read visible text from an element",
+    "slug": "selenium-read-visible-text-from-an-element",
+    "module": "Interactions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 35,
+    "title": "Read an attribute value",
+    "slug": "selenium-read-an-attribute-value",
+    "module": "Interactions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 36,
+    "title": "Read a CSS property value",
+    "slug": "selenium-read-a-css-property-value",
+    "module": "Interactions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 37,
+    "title": "Submit a form with the enter key",
+    "slug": "selenium-submit-a-form-with-the-enter-key",
+    "module": "Interactions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 38,
+    "title": "Check if an element is displayed",
+    "slug": "selenium-check-if-an-element-is-displayed",
+    "module": "Interactions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 39,
+    "title": "Check if an element is enabled",
+    "slug": "selenium-check-if-an-element-is-enabled",
+    "module": "Interactions",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 40,
+    "title": "Check if an element is selected",
+    "slug": "selenium-check-if-an-element-is-selected",
+    "module": "Interactions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 41,
+    "title": "Double-click an element",
+    "slug": "selenium-double-click-an-element",
+    "module": "Interactions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 42,
+    "title": "Scroll an element into view",
+    "slug": "selenium-scroll-an-element-into-view",
+    "module": "Interactions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 43,
+    "title": "Fill and submit a login form",
+    "slug": "selenium-fill-and-submit-a-login-form",
+    "module": "Forms & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 44,
+    "title": "Assert inline validation errors",
+    "slug": "selenium-assert-inline-validation-errors",
+    "module": "Forms & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 45,
+    "title": "Check and uncheck a checkbox",
+    "slug": "selenium-check-and-uncheck-a-checkbox",
+    "module": "Forms & inputs",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 46,
+    "title": "Select a radio button",
+    "slug": "selenium-select-a-radio-button",
+    "module": "Forms & inputs",
+    "difficulty": "Easy",
+    "points": 30,
+    "completed": false
+  },
+  {
+    "problem_number": 47,
+    "title": "Select an option by visible text",
+    "slug": "selenium-select-an-option-by-visible-text",
+    "module": "Forms & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 48,
+    "title": "Select an option by value and index",
+    "slug": "selenium-select-an-option-by-value-and-index",
+    "module": "Forms & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 49,
+    "title": "Handle a multi-select dropdown",
+    "slug": "selenium-handle-a-multi-select-dropdown",
+    "module": "Forms & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 50,
+    "title": "Test required-field validation",
+    "slug": "selenium-test-required-field-validation",
+    "module": "Forms & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 51,
+    "title": "Test email and password format rules",
+    "slug": "selenium-test-email-and-password-format-rules",
+    "module": "Forms & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 52,
+    "title": "Automate a multi-step wizard",
+    "slug": "selenium-automate-a-multi-step-wizard",
+    "module": "Forms & inputs",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 53,
+    "title": "Preserve form state across steps",
+    "slug": "selenium-preserve-form-state-across-steps",
+    "module": "Forms & inputs",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 54,
+    "title": "Reset a form and verify defaults",
+    "slug": "selenium-reset-a-form-and-verify-defaults",
+    "module": "Forms & inputs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 55,
+    "title": "Accept a JavaScript alert",
+    "slug": "selenium-accept-a-javascript-alert",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 56,
+    "title": "Dismiss a confirmation dialog",
+    "slug": "selenium-dismiss-a-confirmation-dialog",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 57,
+    "title": "Read text from an alert",
+    "slug": "selenium-read-text-from-an-alert",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 58,
+    "title": "Enter text into a prompt dialog",
+    "slug": "selenium-enter-text-into-a-prompt-dialog",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 59,
+    "title": "Open and select a custom dropdown",
+    "slug": "selenium-open-and-select-a-custom-dropdown",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 60,
+    "title": "Handle a searchable autocomplete",
+    "slug": "selenium-handle-a-searchable-autocomplete",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 61,
+    "title": "Handle a modal dialog and close it",
+    "slug": "selenium-handle-a-modal-dialog-and-close-it",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 62,
+    "title": "Handle a cookie consent banner",
+    "slug": "selenium-handle-a-cookie-consent-banner",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 63,
+    "title": "Handle a date picker",
+    "slug": "selenium-handle-a-date-picker",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 64,
+    "title": "Handle a tooltip on hover",
+    "slug": "selenium-handle-a-tooltip-on-hover",
+    "module": "Dropdowns, alerts & popups",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 65,
+    "title": "Replace a fixed sleep with an explicit wait",
+    "slug": "selenium-replace-a-fixed-sleep-with-an-explicit-wait",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 66,
+    "title": "Wait for an element to be visible",
+    "slug": "selenium-wait-for-an-element-to-be-visible",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 67,
+    "title": "Wait for an element to be clickable",
+    "slug": "selenium-wait-for-an-element-to-be-clickable",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 68,
+    "title": "Wait for an element to disappear",
+    "slug": "selenium-wait-for-an-element-to-disappear",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 69,
+    "title": "Wait for text to appear",
+    "slug": "selenium-wait-for-text-to-appear",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 70,
+    "title": "Wait for an attribute to change",
+    "slug": "selenium-wait-for-an-attribute-to-change",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 71,
+    "title": "Wait for the URL to change",
+    "slug": "selenium-wait-for-the-url-to-change",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 72,
+    "title": "Configure a sensible implicit wait",
+    "slug": "selenium-configure-a-sensible-implicit-wait",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 73,
+    "title": "Use fluent wait with polling",
+    "slug": "selenium-use-fluent-wait-with-polling",
+    "module": "Waits & synchronization",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 74,
+    "title": "Write a custom expected condition",
+    "slug": "selenium-write-a-custom-expected-condition",
+    "module": "Waits & synchronization",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 75,
+    "title": "Diagnose and fix a race condition",
+    "slug": "selenium-diagnose-and-fix-a-race-condition",
+    "module": "Waits & synchronization",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 76,
+    "title": "Wait for a page load to complete",
+    "slug": "selenium-wait-for-a-page-load-to-complete",
+    "module": "Waits & synchronization",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 77,
+    "title": "Switch into an iframe by index",
+    "slug": "selenium-switch-into-an-iframe-by-index",
+    "module": "Frames, windows & tabs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 78,
+    "title": "Switch into an iframe by element",
+    "slug": "selenium-switch-into-an-iframe-by-element",
+    "module": "Frames, windows & tabs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 79,
+    "title": "Switch back to the default content",
+    "slug": "selenium-switch-back-to-the-default-content",
+    "module": "Frames, windows & tabs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 80,
+    "title": "Handle nested iframes",
+    "slug": "selenium-handle-nested-iframes",
+    "module": "Frames, windows & tabs",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 81,
+    "title": "Open and switch to a new tab",
+    "slug": "selenium-open-and-switch-to-a-new-tab",
+    "module": "Frames, windows & tabs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 82,
+    "title": "Close a tab and return to the original",
+    "slug": "selenium-close-a-tab-and-return-to-the-original",
+    "module": "Frames, windows & tabs",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 83,
+    "title": "Manage multiple windows by handle",
+    "slug": "selenium-manage-multiple-windows-by-handle",
+    "module": "Frames, windows & tabs",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 84,
+    "title": "Assert content across two windows",
+    "slug": "selenium-assert-content-across-two-windows",
+    "module": "Frames, windows & tabs",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 85,
+    "title": "Hover to reveal a menu",
+    "slug": "selenium-hover-to-reveal-a-menu",
+    "module": "Mouse & keyboard actions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 86,
+    "title": "Click and hold, then release",
+    "slug": "selenium-click-and-hold-then-release",
+    "module": "Mouse & keyboard actions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 87,
+    "title": "Drag and drop an element",
+    "slug": "selenium-drag-and-drop-an-element",
+    "module": "Mouse & keyboard actions",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 88,
+    "title": "Drag by offset",
+    "slug": "selenium-drag-by-offset",
+    "module": "Mouse & keyboard actions",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 89,
+    "title": "Perform a right-click context action",
+    "slug": "selenium-perform-a-right-click-context-action",
+    "module": "Mouse & keyboard actions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 90,
+    "title": "Send keyboard shortcuts",
+    "slug": "selenium-send-keyboard-shortcuts",
+    "module": "Mouse & keyboard actions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 91,
+    "title": "Chain multiple actions together",
+    "slug": "selenium-chain-multiple-actions-together",
+    "module": "Mouse & keyboard actions",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 92,
+    "title": "Move to an element and click",
+    "slug": "selenium-move-to-an-element-and-click",
+    "module": "Mouse & keyboard actions",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 93,
+    "title": "Read a single table cell",
+    "slug": "selenium-read-a-single-table-cell",
+    "module": "Tables & dynamic content",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 94,
+    "title": "Assert a full table row",
+    "slug": "selenium-assert-a-full-table-row",
+    "module": "Tables & dynamic content",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 95,
+    "title": "Find a row by matching text",
+    "slug": "selenium-find-a-row-by-matching-text",
+    "module": "Tables & dynamic content",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 96,
+    "title": "Sort a table and verify order",
+    "slug": "selenium-sort-a-table-and-verify-order",
+    "module": "Tables & dynamic content",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 97,
+    "title": "Filter a table and verify results",
+    "slug": "selenium-filter-a-table-and-verify-results",
+    "module": "Tables & dynamic content",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 98,
+    "title": "Handle pagination",
+    "slug": "selenium-handle-pagination",
+    "module": "Tables & dynamic content",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 99,
+    "title": "Test a dynamic product grid",
+    "slug": "selenium-test-a-dynamic-product-grid",
+    "module": "Tables & dynamic content",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 100,
+    "title": "Handle lazy-loaded images",
+    "slug": "selenium-handle-lazy-loaded-images",
+    "module": "Tables & dynamic content",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 101,
+    "title": "Handle infinite scroll",
+    "slug": "selenium-handle-infinite-scroll",
+    "module": "Tables & dynamic content",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 102,
+    "title": "Assert a live-updating counter",
+    "slug": "selenium-assert-a-live-updating-counter",
+    "module": "Tables & dynamic content",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 103,
+    "title": "Upload a single file",
+    "slug": "selenium-upload-a-single-file",
+    "module": "Files, windows & storage",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 104,
+    "title": "Upload multiple files",
+    "slug": "selenium-upload-multiple-files",
+    "module": "Files, windows & storage",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 105,
+    "title": "Verify a file download",
+    "slug": "selenium-verify-a-file-download",
+    "module": "Files, windows & storage",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 106,
+    "title": "Read a cookie value",
+    "slug": "selenium-read-a-cookie-value",
+    "module": "Files, windows & storage",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 107,
+    "title": "Add and delete a cookie",
+    "slug": "selenium-add-and-delete-a-cookie",
+    "module": "Files, windows & storage",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 108,
+    "title": "Assert localStorage state",
+    "slug": "selenium-assert-localstorage-state",
+    "module": "Files, windows & storage",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 109,
+    "title": "Assert sessionStorage state",
+    "slug": "selenium-assert-sessionstorage-state",
+    "module": "Files, windows & storage",
+    "difficulty": "Medium",
+    "points": 70,
+    "completed": false
+  },
+  {
+    "problem_number": 110,
+    "title": "Execute JavaScript in the page",
+    "slug": "selenium-execute-javascript-in-the-page",
+    "module": "Files, windows & storage",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 111,
+    "title": "Refactor a test to the Page Object Model",
+    "slug": "selenium-refactor-a-test-to-the-page-object-model",
+    "module": "Page Object Model & architecture",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 112,
+    "title": "Build a reusable base page",
+    "slug": "selenium-build-a-reusable-base-page",
+    "module": "Page Object Model & architecture",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 113,
+    "title": "Extract a component object",
+    "slug": "selenium-extract-a-component-object",
+    "module": "Page Object Model & architecture",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 114,
+    "title": "Model navigation between pages",
+    "slug": "selenium-model-navigation-between-pages",
+    "module": "Page Object Model & architecture",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 115,
+    "title": "Add data-driven test cases",
+    "slug": "selenium-add-data-driven-test-cases",
+    "module": "Page Object Model & architecture",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 116,
+    "title": "Centralize test configuration",
+    "slug": "selenium-centralize-test-configuration",
+    "module": "Page Object Model & architecture",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 117,
+    "title": "Add a reusable waits helper",
+    "slug": "selenium-add-a-reusable-waits-helper",
+    "module": "Page Object Model & architecture",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 118,
+    "title": "Design a fluent page API",
+    "slug": "selenium-design-a-fluent-page-api",
+    "module": "Page Object Model & architecture",
+    "difficulty": "Expert",
+    "points": 190,
+    "completed": false
+  },
+  {
+    "problem_number": 119,
+    "title": "Run tests in parallel threads",
+    "slug": "selenium-run-tests-in-parallel-threads",
+    "module": "Grid, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 120,
+    "title": "Execute tests on a Selenium Grid",
+    "slug": "selenium-execute-tests-on-a-selenium-grid",
+    "module": "Grid, parallel & CI",
+    "difficulty": "Expert",
+    "points": 190,
+    "completed": false
+  },
+  {
+    "problem_number": 121,
+    "title": "Add cross-browser coverage",
+    "slug": "selenium-add-cross-browser-coverage",
+    "module": "Grid, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 122,
+    "title": "Add retry logic for flaky tests",
+    "slug": "selenium-add-retry-logic-for-flaky-tests",
+    "module": "Grid, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 123,
+    "title": "Generate an HTML test report",
+    "slug": "selenium-generate-an-html-test-report",
+    "module": "Grid, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 124,
+    "title": "Capture screenshots on failure",
+    "slug": "selenium-capture-screenshots-on-failure",
+    "module": "Grid, parallel & CI",
+    "difficulty": "Hard",
+    "points": 120,
+    "completed": false
+  },
+  {
+    "problem_number": 125,
+    "title": "Wire the suite into CI",
+    "slug": "selenium-wire-the-suite-into-ci",
+    "module": "Grid, parallel & CI",
+    "difficulty": "Expert",
+    "points": 190,
+    "completed": false
+  },
+  {
+    "problem_number": 126,
+    "title": "Run headless in a Docker container",
+    "slug": "selenium-run-headless-in-a-docker-container",
+    "module": "Grid, parallel & CI",
+    "difficulty": "Expert",
+    "points": 190,
+    "completed": false
+  }
+]

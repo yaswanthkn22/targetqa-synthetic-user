@@ -43,9 +43,10 @@ class BrowserActions:
         return context
 
     @staticmethod
-    async def read_challenge_screen(page: Page, slug: str) -> dict:
+    async def read_challenge_screen(page: Page, slug: str, language: str | None = None) -> dict:
         """Navigates to challenge and scrapes only what is visible on the user's screen."""
-        url = f"{settings.targetqa_base_url}/challenges/{slug}"
+        query_param = f"?lang={language}" if language else ""
+        url = f"{settings.targetqa_base_url}/challenges/{slug}{query_param}"
         await page.goto(url, wait_until="networkidle")
         await page.wait_for_timeout(2000)
 

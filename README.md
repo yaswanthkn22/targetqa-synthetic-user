@@ -2,11 +2,20 @@
 
 A production-grade, black-box automated testing agent that simulates a real QA engineer / candidate attempting practice challenges on [TargetQA](https://targetqa.com).
 
-The agent uses **Playwright** for browser automation and **Google Gemini** (`gemini-3.1-flash-lite`) for zero-knowledge reasoning, human-like iterative debugging, and candid pedagogical auditing.
+Supports full automated auditing for both **Playwright** and **Selenium** tracks using **Playwright** for browser automation and **Google Gemini** (`gemini-3.1-flash-lite`) for zero-knowledge reasoning, human-like iterative debugging, and candid pedagogical auditing.
 
 ---
 
-## Full Curriculum Audit Results (All 85 Challenges)
+## Supported Tracks & Catalogs
+
+| Track | URL | Catalog File | Total Challenges | Default Language | Supported Languages |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| **Playwright** | `https://targetqa.com/playwright` | [`playwright_challenges.json`](playwright_challenges.json) | **85** | TypeScript | TypeScript, JavaScript, Python, Java, C# |
+| **Selenium** | `https://targetqa.com/selenium` | [`selenium_challenges.json`](selenium_challenges.json) | **126** | Python | Python, Java, JavaScript, C# |
+
+---
+
+## Full Curriculum Audit Results (Playwright Track 1–85)
 
 - **Track:** Playwright E2E Testing (`https://targetqa.com/playwright`)
 - **Total Track Questions Audited:** **85 / 85 challenges (100% complete)**
@@ -49,55 +58,79 @@ The agent uses **Playwright** for browser automation and **Google Gemini** (`gem
 
 ## CLI Usage Guide
 
-The runner CLI (`src.runner`) supports flexible targeting via ranges, problem numbers, slugs, or catalog listing.
+The runner CLI (`src.runner`) supports flexible targeting by track, ranges, problem numbers, slugs, or catalog listing.
 
-### 1. View All 85 Curriculum Questions & Live Status
-Display the full catalog with problem numbers, titles, module names, difficulties, and completed status:
+### 1. View Curriculum Questions & Status
+Display the catalog table with problem numbers, titles, modules, difficulties, and status:
 ```bash
+# View Playwright track (85 questions)
 python -m src.runner --list
+
+# View Selenium track (126 questions)
+python -m src.runner --track selenium --list
+# Or using shortcut flag:
+python -m src.runner -s -l
 ```
 
-### 2. Run a Range of Questions (Recommended)
+### 2. Run a Range of Questions
 Audit a contiguous block of questions one-by-one:
 ```bash
-# Audit questions 21 through 30 sequentially:
-python -m src.runner --range 21-30 --concurrency 1
-
-# Audit questions 1 through 10:
+# Playwright: Audit questions 1 through 10:
 python -m src.runner --range 1-10 --concurrency 1
+
+# Selenium: Audit questions 1 through 10:
+python -m src.runner --track selenium --range 1-10 --concurrency 1
+
+# Selenium: Audit questions 11 through 20:
+python -m src.runner -s --range 11-20 --concurrency 1
 ```
 
 ### 3. Run Specific Problem Numbers
 Audit specific questions by comma-separated numbers:
 ```bash
-python -m src.runner --numbers 11,17,20 --concurrency 1
+# Playwright questions #1 and #3:
+python -m src.runner --numbers 1,3 --concurrency 1
+
+# Selenium question #13 ("Find an element by ID"):
+python -m src.runner --track selenium --numbers 13 --concurrency 1
 ```
 
-### 4. Run a Single Challenge by Slug
+### 4. Language Selection (Python, Java, TypeScript)
+```bash
+# Selenium in Python (default):
+python -m src.runner --track selenium --numbers 1
+
+# Selenium in Java:
+python -m src.runner --track selenium --lang java --numbers 1
+```
+
+### 5. Run a Single Challenge by Slug
 Audit an individual challenge by its URL slug:
 ```bash
+# Playwright slug:
 python -m src.runner --slug playwright-assert-element-text-content
-```
 
-### 5. Run from Start to End
-Specify start and end problem numbers:
-```bash
-python -m src.runner --start 21 --end 35 --concurrency 1
+# Selenium slug:
+python -m src.runner --slug selenium-launch-chrome-and-open-a-url
 ```
 
 ---
 
 ## CLI Arguments Reference
 
-| Argument | Type | Default | Description |
-| :--- | :---: | :---: | :--- |
-| `--range` | `str` | `None` | Contiguous range of problem numbers (e.g., `--range 21-30`). |
-| `--numbers` | `str` | `None` | Comma-separated list of problem numbers (e.g., `--numbers 1,3,7`). |
-| `--slug` | `str` | `None` | Exact challenge slug to audit a single challenge. |
-| `--start` | `int` | `None` | Start problem number (used with `--end`). |
-| `--end` | `int` | `None` | End problem number (used with `--start`). |
-| `--concurrency` | `int` | `1` | Number of simultaneous browser workers (recommended: `1`). |
-| `--list` | `flag` | `False` | Display the 85-question curriculum catalog table and exit. |
+| Argument | Flag | Type | Default | Description |
+| :--- | :---: | :---: | :---: | :--- |
+| `--track` | `-t` | `str` | `playwright` | Curriculum track to audit: `playwright` or `selenium`. |
+| `--selenium` | `-s` | `flag` | `False` | Shortcut flag to audit the Selenium track. |
+| `--playwright` | `-p` | `flag` | `True` | Shortcut flag to audit the Playwright track. |
+| `--lang` | | `str` | *auto* | Language override (e.g. `python`, `java`, `typescript`). |
+| `--range` | `-r` | `str` | `None` | Contiguous range of problem numbers (e.g., `--range 1-10`). |
+| `--numbers` | `-n` | `str` | `None` | Comma-separated problem numbers (e.g., `--numbers 1,3,13`). |
+| `--slug` | | `str` | `None` | Exact challenge slug to audit a single challenge. |
+| `--start` | | `int` | `None` | Start problem number (used with `--end`). |
+| `--end` | | `int` | `None` | End problem number (used with `--start`). |
+| `--concurrency` | `-c` | `int` | `1` | Number of simultaneous browser workers (recommended: `1`). |
+| `--list` | `-l` | `flag` | `False` | Display the curriculum catalog table and exit. |
 
 ---
 
